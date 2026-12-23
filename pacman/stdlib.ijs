@@ -1,7 +1,7 @@
 NB. stdlib definitions
 NB.-This definitions are called from the standard library
 
-JQTVERSION=: '2.6.1'
+JQTVERSION=: '2.6.8'
 
 NB. =========================================================
 NB. do_install v install from jal

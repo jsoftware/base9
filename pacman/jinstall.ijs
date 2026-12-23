@@ -22,6 +22,9 @@ JINSTALL=: 1
 
 'j ide addons shorts'=. 4 {. ;: y
 
+NB. windows all addons install
+if. 'winall' -: ide do. jinstall_winall y return. end.
+
 ifide=. -. ide -: 'none'
 ifaddons=. -. addons -: 'none'
 ifshorts=. -. shorts -: 'false'
@@ -69,5 +72,14 @@ if. (VERNO >: 908) *. (<plat) e. valid do.
     install_bundle'' return.
   catch. end.
 end.
-'install' jpkg addons
+'install' jpkg 'all'
+)
+
+NB. =========================================================
+NB. special case all addons called from AIO installer
+jinstall_winall=: 3 : 0
+if. -. checkaccess_jpacman_ '' do. return. end.
+checkaddonsdir''
+init_console 'server'
+jinstall_all''
 )
