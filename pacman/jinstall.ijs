@@ -51,12 +51,23 @@ if. ifide do.
 end.
 
 if. addons -: 'all' do.
-  echo 'Installing Addons...'
-  'install' jpkg addons
+  jinstall_all''
 end.
 
 echo 'Installation complete'
 
 exit 0
+)
 
+NB. =========================================================
+jinstall_all=: 3 : 0
+echo 'Installing Addons...'
+plat=. gettaros''
+valid=. ;: 'darwin linux win'
+if. (VERNO >: 908) *. (<plat) e. valid do.
+  try.
+    install_bundle'' return.
+  catch. end.
+end.
+'install' jpkg addons
 )

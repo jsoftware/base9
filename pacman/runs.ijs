@@ -85,7 +85,9 @@ case. 'upgrade' do.  NB. upgrades previously installed packages to latest versio
   if. 'jengine'-:y do. je_update'' else. upgrade_console y end.
 case. 'shortcut' do.
   shortcut tolower y
+case. 'bundle' do.
+  install_bundle''
 case. do.
-  man
+  if. 0=4!:0 <'man' do. man else. EMPTY end.
 end.
 )

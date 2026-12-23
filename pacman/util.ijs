@@ -340,6 +340,23 @@ dat=. 50 {. (11+{.ndx) }. dat
 )
 
 NB. =========================================================
+NB. get os for addon tar bundle
+gettaros=: 3 : 0
+select. UNAME
+case. 'Android' do.
+  'android'
+case. 'Darwin' do.
+  'darwin'
+case. 'Linux';'OpenBSD';'FreeBSD' do.
+  'linux'
+case. 'Win' do.
+  'win'
+case. do.
+  echo 'UNAME not recognized for tar bundle: ',UNAME
+end.
+)
+
+NB. =========================================================
 platformparent=: 3 : 0
 ((< _2 {. y) e. '32';'64') # _2 }. y
 )

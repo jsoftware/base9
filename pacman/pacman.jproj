@@ -5,6 +5,7 @@ NB. path defaults to project directory.
 
 init.ijs
 util.ijs
+bundle.ijs
 check.ijs
 depend.ijs
 gitrepo.ijs
